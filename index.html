@@ -47,7 +47,7 @@
       </div>
 
       <!-- PDF Viewer -->
-      <div class="w-full h-[70vh] border border-gray-700 rounded-xl overflow-hidden mb-6">
+      <div class="lg:w-full w-[90%] h-[50vh] m-auto border border-gray-700 rounded-xl overflow-hidden mb-6">
         <iframe id="pdfFrame" src="question1.pdf" class="w-full h-full" frameborder="0"></iframe>
       </div>
 
@@ -72,29 +72,40 @@
 
   <!-- Footer -->
   <footer class="text-center text-sm py-4 border-t border-gray-800 text-gray-400">
-    © <span id="year"></span> Question Portal. All rights reserved by Md Suraid Hasan Tonoy <br> Founder of Question Portal
+    © <span id="year"></span> Question Portal. <br>  All rights reserved by Md Suraid Hasan Tonoy <br> Founder & CEO of Question Portal
   </footer>
 
-  <script>
-    const frame = document.getElementById('pdfFrame');
-    const select = document.getElementById('fileSelect');
-    const viewLink = document.getElementById('viewLink');
-    const downloadLink = document.getElementById('downloadLink');
+<script>
+  const frame = document.getElementById('pdfFrame');
+  const select = document.getElementById('fileSelect');
+  const viewLink = document.getElementById('viewLink');
+  const downloadLink = document.getElementById('downloadLink');
+  const yearEl = document.getElementById('year');
 
-    function changePDF() {
-      const file = select.value;
-      frame.src = file;
-      viewLink.href = file;
-      downloadLink.href = file;
-    }
+  // Initial setup
+  document.title = "Science Class 8 (Unit 13) - Question Portal";
+  yearEl.textContent = new Date().getFullYear();
 
-    function printPDF() {
-      frame.contentWindow.focus();
-      frame.contentWindow.print();
-    }
+  function changePDF() {
+    const file = select.value;
+    const titleText = select.options[select.selectedIndex].text.trim();
 
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+    // Update iframe + buttons
+    frame.src = file;
+    viewLink.href = file;
+    downloadLink.href = file;
+
+    // Dynamically update the browser tab title and main heading
+    document.title = `${titleText} - Question Portal`;
+    document.querySelector("h1").textContent = titleText;
+  }
+
+  function printPDF() {
+    frame.contentWindow.focus();
+    frame.contentWindow.print();
+  }
+</script>
+
 </body>
 
 </html>
